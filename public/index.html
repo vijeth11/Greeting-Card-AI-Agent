@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Holiday Magic Assistant ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">
+                <span class="logo-icon">🎄</span>
+                <span class="logo-text">Holiday Magic Assistant</span>
+                <span class="logo-icon">✨</span>
+            </h1>
+            <p class="tagline">Create magical greeting cards, festive scenes, and holiday sweaters!</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Chat Section -->
+            <section class="chat-section">
+                <div class="chat-header">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Ready to spread holiday cheer!</span>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message agent-message">
+                        <div class="message-avatar">🎅</div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                Ho ho ho! Welcome to the Holiday Magic Assistant! 🎄✨
+                                <br><br>
+                                I can help you:
+                                <ul>
+                                    <li>🎨 Generate magical holiday scenes</li>
+                                    <li>🧶 Design cute sweater patterns</li>
+                                    <li>👤 Create kawaii avatars wearing holiday sweaters</li>
+                                    <li>📸 Personalize cards with your photos</li>
+                                </ul>
+                                What would you like to create today?
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="upload-preview" id="uploadPreview" style="display: none;">
+                        <img id="previewImage" alt="Upload preview">
+                        <button class="remove-upload" id="removeUpload">×</button>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                        <button class="upload-btn" id="uploadBtn" title="Upload image">📎</button>
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            class="chat-input" 
+                            placeholder="Type your message... (e.g., 'Create a snowflake sweater pattern')"
+                            autocomplete="off"
+                        >
+                        <button class="send-btn" id="sendBtn">
+                            <span class="send-icon">🎁</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery Section -->
+            <aside class="gallery-section">
+                <h2 class="gallery-title">
+                    <span>✨ Your Creations ✨</span>
+                </h2>
+                <div class="gallery-grid" id="galleryGrid">
+                    <div class="gallery-placeholder">
+                        <div class="placeholder-icon">🎨</div>
+                        <p>Your generated images will appear here!</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Modal for full-size images -->
+    <div class="modal" id="imageModal">
+        <span class="modal-close" id="modalClose">&times;</span>
+        <img class="modal-content" id="modalImage" alt="Full size image">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
